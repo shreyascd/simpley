@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simpley Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="32" viewBox="0 0 34 32" fill="currentColor">
+          <path d="M10 3h7L7 29H0zm10 0h7L17 29h-7zm10 0h4l-10 26h-4z" /></svg
+        >Simpley
+      </div>
+      <button id="rename">
+        <span id="name"></span><i data-lucide="pencil"></i>
+      </button>
+      <div class="actions">
+        <button id="projects"><i data-lucide="folder"></i>Projects</button
+        ><button id="connect"><i data-lucide="plug"></i>Connect AI</button
+        ><button class="primary" id="export">
+          <i data-lucide="download"></i>Export
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="panel brief">
+        <div class="row">
+          <h2><i data-lucide="sliders-horizontal"></i>Edit brief</h2>
+          <button id="fresh"><i data-lucide="plus"></i>New project</button>
+        </div>
+        <div class="field">
+          <div class="row">
+            <label for="prompt">Prompt</label
+            ><button id="save">Save brief</button>
+          </div>
+          <textarea
+            id="prompt"
+            maxlength="3000"
+            placeholder="Describe your video, the mood, or how you want it edited…"
+          ></textarea>
+        </div>
+        <div class="field">
+          <div class="row"><label>Media</label><small>Optional</small></div>
+          <div class="grid" id="media"></div>
+          <div id="files"></div>
+        </div>
+        <div class="field">
+          <label>Visual style</label>
+          <div id="styles" class="grid"></div>
+        </div>
+        <div class="settings">
+          <label
+            >Aspect ratio<select id="ratio">
+              <option value="16:9">16:9 · Landscape</option>
+              <option value="9:16">9:16 · Portrait</option>
+              <option value="1:1">1:1 · Square</option>
+            </select></label
+          >
+          <label
+            >Duration<select id="duration">
+              <option value="6">6 seconds</option>
+              <option value="15">15 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="60">60 seconds</option>
+            </select></label
+          >
+        </div>
+        <button class="primary" id="generate">
+          <i data-lucide="sparkles"></i>Generate video
+        </button>
+        <div class="note">
+          Local template <b>·</b>
+          <button id="ai">
+            Edit with AI <i data-lucide="arrow-up-right"></i>
+          </button>
+        </div>
+      </section>
+      <section class="project">
+        <div class="row">
+          <h2><i data-lucide="monitor-play"></i>Preview</h2>
+          <small id="details"></small>
+        </div>
+        <div id="screen">
+          <video id="player" playsinline preload="auto"></video>
+          <button id="center" aria-label="Play preview">
+            <i data-lucide="play"></i>
+          </button>
+          <div id="status" hidden></div>
+        </div>
+        <div id="controls">
+          <button aria-label="Go to start" id="restart">
+            <i data-lucide="skip-back"></i></button
+          ><button id="play" aria-label="Play or pause"></button
+          ><span id="now">00:00</span
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            max="1"
+            step=".001"
+            value="0"
+            aria-label="Seek"
+          /><span id="total"></span
+          ><button id="volume" aria-label="Toggle sound"></button
+          ><button id="full" aria-label="Fullscreen">
+            <i data-lucide="maximize"></i>
+          </button>
+        </div>
+        <div class="row scenes">
+          <h2>Scenes <small id="count"></small></h2>
+          <button id="add"><i data-lucide="plus"></i>Add scene</button>
+        </div>
+        <div id="shots"></div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div role="status" hidden id="toast"></div>
+  </body>
+</html>
