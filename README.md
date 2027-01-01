@@ -2,7 +2,11 @@
 
 Make a short MP4 locally with optional clips, photos, soundtrack, reference video and prompt. Start with a template or use an MCP client to design a timeline. The same renderer handles both.
 
-![A frame from the Beyond sample](public/example.jpg)
+[![Watch Simpley in action](public/example.jpg)][demo]
+
+**[▶ Watch Simpley in 60 seconds][demo]** · Indian English narration · English captions
+
+[demo]: https://raw.githubusercontent.com/shreyascd/simpley/main/docs/simpley-ad.mp4
 
 ## Run locally
 
